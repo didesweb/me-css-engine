@@ -1,6 +1,6 @@
 /*
  * me-engine: genera solo las clases de me-css que se usan en el tema (UnoCSS + preset propio).
- * Documentación y herramientas de validación: README.md del repositorio me-workflow
+ * Documentación y herramientas de validación: README.md del repositorio me-css-engine
  *
  * Escanea los PHP y JS del tema (lo mismo que lee el purge) y escribe dos CSS que main.scss carga
  * en el sitio donde antes iba la librería, para mantener la misma cascada:

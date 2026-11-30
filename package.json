@@ -1,5 +1,5 @@
 {
-  "name": "me-workflow",
+  "name": "me-css-engine",
   "version": "1.0.0",
   "description": "Entorno de desarrollo para temas WordPress con me-css bajo demanda: gulp + Sass + BrowserSync, utilidades generadas solo si se usan y CSS filtrado por uso al compilar.",
   "author": "Roque Arnás Izquierdo",
@@ -25,6 +25,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/didesweb/me-workflow.git"
+    "url": "https://github.com/didesweb/me-css-engine.git"
   }
 }

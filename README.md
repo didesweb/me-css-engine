@@ -1,4 +1,4 @@
-# me-workflow
+# me-css-engine
 
 Entorno de desarrollo para temas de WordPress con **[me-css](https://didesweb.com/me-css/) bajo demanda**: gulp + Sass + BrowserSync, donde el CSS sale **solo con lo que el tema usa**, tanto en local como en producción.
 
@@ -22,8 +22,8 @@ Ahora:  me-engine + filtro por uso ── me run ──► 26 KB en local = lo q
 Una sola vez por equipo:
 
 ```bash
-git clone https://github.com/didesweb/me-workflow.git
-cd me-workflow
+git clone https://github.com/didesweb/me-css-engine.git
+cd me-css-engine
 npm install           # solo hace falta para las herramientas de validación (tools/)
 npm install -g .      # instala el comando global `me`
 ```
