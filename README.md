@@ -65,7 +65,8 @@ template/
 │   ├── index.js                 escanea PHP + JS y escribe los CSS generados
 │   ├── tokens.js                lee breakpoints, escalas y colores de _variables.scss
 │   └── preset-me.js             todas las familias de me-css (reglas de UnoCSS)
-└── assets/
+└── assets/                      código fuente (se compila a app/)
+    ├── .htaccess                bloquea el acceso web a assets/
     ├── scripts/main.js
     └── styles/
         ├── main.scss
@@ -78,10 +79,17 @@ template/
             └── _tools.scss      ayudantes: m-ng-*, transition-*, max-line-*, center-*…
 ```
 
-Al arrancar, `me-engine` crea dos archivos en `assets/styles/common/`. **No se editan a mano**, pero sí hay que subirlos con el tema, porque `main.scss` los carga:
+Al arrancar, `me-engine` crea dos archivos en `assets/styles/common/`. **No se editan a mano**, pero deben acompañar al resto de `assets/` (por ejemplo, si lo compartes con el equipo), porque `main.scss` los carga:
 
 - `_me-engine.css`: las utilidades usadas.
 - `_me-colors.css`: las clases de color usadas.
+
+## Qué subir al servidor
+
+La web solo carga lo compilado en `app/`. En el servidor hacen falta `app/`, los PHP del tema y `style.css`.
+
+- **No se suben:** `gulpfile.js`, `package.json`, `package-lock.json`, `me-engine/` ni `node_modules/`. Son solo para desarrollo.
+- **`assets/` es opcional:** puede estar en el servidor para compartir el código fuente con el equipo. Su `.htaccess` bloquea el acceso web (403), así que los SCSS y JS sin compilar no se pueden descargar desde el navegador. Funciona en Apache y en LiteSpeed.
 
 ## Cómo funciona
 
