@@ -1,0 +1,26 @@
+{
+  "name": "workflowDidesweb",
+  "version": "2.0.0",
+  "author": "Roque Arnás Izquierdo",
+  "homepage": "https://didesweb.com/",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/didesweb/me-workflow.git"
+  },
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@unocss/core": "^66.13.0",
+    "browser-sync": "^3.0.4",
+    "fast-glob": "^3.3.3",
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-plumber": "^1.2.1",
+    "gulp-terser": "^2.1.0",
+    "purgecss": "^9.1.0",
+    "sass": "^1.108.2",
+    "through2": "^5.0.13",
+    "vinyl": "^3.0.1"
+  }
+}

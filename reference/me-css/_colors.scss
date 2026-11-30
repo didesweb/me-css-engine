@@ -1,0 +1,21 @@
+/* Clases de color de me-css original (antes en _globals.scss): referencia para tools/compare.mjs */
+@use "variables" as *;
+
+@each $name, $color in $colors {
+    .c-#{$name} { color: #{$color}; }
+    .bg-#{$name} { background-color: #{$color}; }
+    .bd-#{$name} { border-color: #{$color}; }
+    .c-hv-#{$name}:hover { color: #{$color}; }
+    .bg-hv-#{$name}:hover { background-color: #{$color}; }
+    .bd-hv-#{$name}:hover { border-color: #{$color}; }
+}
+@each $name, $color in $colors {
+    @media (min-width: $md) {
+        .c-md-#{$name} { color: #{$color}; }
+        .bg-md-#{$name} { background-color: #{$color}; }
+        .bd-md-#{$name} { border-color: #{$color}; }
+        .c-md-hv-#{$name}:hover { color: #{$color}; }
+        .bg-md-hv-#{$name}:hover { background-color: #{$color}; }
+        .bd-md-hv-#{$name}:hover { border-color: #{$color}; }
+    }
+}

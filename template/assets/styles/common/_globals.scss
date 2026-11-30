@@ -1,0 +1,15 @@
+@use "sass:meta";
+@use "./variables" as *;
+
+body {
+    color: $body-color;
+    background-color: $body-background;
+    font-size: $body-font-size;
+}
+
+/*
+ * Clases de color (c-, bg-, bd-, con -hv- y breakpoints): solo las usadas, generadas por me-engine.
+ * Van aquí, después del resto de la librería, para respetar la cascada de me-css
+ * (p. ej. bd-brand-600 gana a bd-md-1, que es "border: 1px solid").
+ */
+@include meta.load-css("me-colors");

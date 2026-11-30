@@ -1,0 +1,8 @@
+@use "common/variables";
+@use "common/box";
+@use "common/me-engine"; // utilidades de me-css usadas en el tema (generado por me-engine)
+@use "common/normalize";
+@use "common/utilities";
+@use "common/tools";
+@use "common/globals";
+// Aquí, el resto de parciales del proyecto (iconos, animaciones, header, footer…)

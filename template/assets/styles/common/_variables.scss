@@ -1,0 +1,101 @@
+/* me.css by Roque Arnás Izquierdo https://didesweb.com/me-css/ */
+/*
+ * Tokens del proyecto. me-engine los lee de aquí (breakpoints, escalas y $colors):
+ * cambiar un valor regenera las utilidades sin tocar el motor.
+ */
+
+/* breakpoints */
+$xs:     480px;
+$sm:     576px;
+$md:     768px;
+$lg:     992px;
+$xl:     1200px;
+$xxl:    1366px;
+$xxxl:   1512px;
+$xxxxl:  1800px;
+
+/* box-sizes (max-width de .box en cada breakpoint) */
+$box-size-xs:    100%;
+$box-size-sm:    540px;
+$box-size-md:    720px;
+$box-size-lg:    960px;
+$box-size-xl:    1140px;
+$box-size-xxl:   1320px;
+$box-size-xxxl:  1440px;
+$box-size-xxxxl: 1680px;
+
+/* grids columns */
+$columns-number: 12;
+
+/* spaces (m-, p- y variantes: 0 → $space-to) */
+$space-to: 105;
+$space-step: 1;
+$space-unit: 'px';
+
+/* insets (t-, r-, b-, l-) */
+$inset-from: 0;
+$inset-to:   100;
+$inset-step: 1;
+$inset-unit: 'px';
+
+/* font sizes (fz-) */
+$font-from: 8;
+$font-to: 120;
+$font-step: 1;
+$font-unit: 'px';
+
+/* line heights (lh-) */
+$line-from: 1;
+$line-to: 100;
+$line-step: 1;
+$line-unit: 'px';
+
+/* border radius (bdrs-) */
+$border-from: 1;
+$border-to: 200;
+$border-step: 1;
+$border-unit: 'px';
+
+/* borders (bd-, bdt-, bdb-, bdl-, bdr-) */
+$border-size-from: 0;
+$border-size-to: 5;
+$border-size-step: 1;
+$border-size-unit: 'px';
+
+/* z index (zi-) */
+$zi-from: 0;
+$zi-to: 10000;
+$zi-step: 1;
+$zi-unit: '';
+
+/* globals */
+$body-color:            #333333;
+$body-background:       #ffffff;
+$body-font-size:        16px;
+
+/* colors (ejemplo: sustituir por la paleta del proyecto) */
+$transparent:           transparent;
+$black:                 #000000;
+$white:                 #ffffff;
+
+$neutral-100:           #f5f5f5;
+$neutral-500:           #808080;
+$neutral-900:           #1a1a1a;
+
+$brand-400:             #3d7bd9;
+$brand-600:             #1f5bb5;
+
+/*
+ * Mapa de colores: cada entrada genera c-{nombre}, bg-{nombre} y bd-{nombre},
+ * con variantes -hv- (hover) y de breakpoint (c-md-…). Solo se generan las que se usan.
+ */
+$colors: (
+    'transparent':  $transparent,
+    'black':        $black,
+    'white':        $white,
+    'neutral-100':  $neutral-100,
+    'neutral-500':  $neutral-500,
+    'neutral-900':  $neutral-900,
+    'brand-400':    $brand-400,
+    'brand-600':    $brand-600,
+);

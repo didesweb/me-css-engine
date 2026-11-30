@@ -1,0 +1,30 @@
+{
+  "name": "me-workflow",
+  "version": "1.0.0",
+  "description": "Entorno de desarrollo para temas WordPress con me-css bajo demanda: gulp + Sass + BrowserSync, utilidades generadas solo si se usan y CSS filtrado por uso al compilar.",
+  "author": "Roque Arnás Izquierdo",
+  "homepage": "https://didesweb.com/",
+  "license": "ISC",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "me": "bin/me.js"
+  },
+  "scripts": {
+    "compare": "node tools/compare.mjs",
+    "check-detection": "node tools/check-detection.mjs"
+  },
+  "devDependencies": {
+    "@unocss/core": "^66.13.0",
+    "fast-glob": "^3.3.3",
+    "postcss": "^8.5.34",
+    "sass": "^1.108.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/didesweb/me-workflow.git"
+  }
+}

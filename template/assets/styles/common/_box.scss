@@ -1,0 +1,13 @@
+/* me.css by Roque Arnás Izquierdo https://didesweb.com/me-css/ */
+/* Contenedor .box (sacado de _me.scss: el resto de utilidades las genera me-engine) */
+@use "./variables" as *;
+
+.box{width:100%}
+@media(min-width:  $xs) {.box {max-width:$box-size-xs}}
+@media(min-width:  $sm) {.box {max-width:$box-size-sm}}
+@media(min-width:  $md) {.box {max-width:$box-size-md}}
+@media(min-width:  $lg) {.box {max-width:$box-size-lg}}
+@media(min-width:  $xl) {.box {max-width:$box-size-xl}}
+@media(min-width: $xxl) {.box {max-width:$box-size-xxl}}
+@media(min-width:$xxxl) {.box {max-width:$box-size-xxxl}}
+@media(min-width:$xxxxl) {.box {max-width:$box-size-xxxxl}}
