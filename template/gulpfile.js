@@ -4,6 +4,7 @@
     https://didesweb.com/
 */
 
+import "./me-engine/silenciar-dep0060.js";
 import gulp from "gulp";
 import browserSync from "browser-sync";
 import plumber from "gulp-plumber";
