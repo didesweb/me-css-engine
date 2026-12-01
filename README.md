@@ -4,11 +4,11 @@ Entorno de desarrollo para temas de WordPress con **[me-css](https://didesweb.co
 
 - **Utilidades de me-css generadas al vuelo.** En vez de compilar la librería entera (40 familias × 9 breakpoints ≈ 760 KB) y purgarla después, `me-engine` lee los PHP y JS del tema y genera únicamente las clases que aparecen. Usa la misma sintaxis y respeta la misma cascada que me-css.
 - **Todo el CSS filtrado por uso al compilar.** El resto de parciales (normalize, iconos, header…) y el CSS de cada página se filtran en cada compilación. Lo que ves en local es exactamente lo que subes: no hay paso de purge aparte.
-- **Un comando:** `me run` para desarrollar y `me build` para compilar una vez.
+- **Autocontenido:** cada tema lleva todo lo necesario. `npm run dev` para desarrollar y `npm run build` para compilar una vez; no hace falta tener este repositorio instalado.
 
 ```
 Antes:  me-css completo ── gulp ──► 760 KB en local ── gulp production (purge) ──► 26 KB
-Ahora:  me-engine + filtro por uso ── me run ──► 26 KB en local = lo que se sube
+Ahora:  me-engine + filtro por uso ── npm run dev ──► 26 KB en local = lo que se sube
 ```
 
 ## Requisitos
@@ -16,19 +16,6 @@ Ahora:  me-engine + filtro por uso ── me run ──► 26 KB en local = lo q
 - **Node.js 22.12 o superior.** purgecss 9 y sass ya no admiten versiones anteriores.
 - Un WordPress local servido en `http(s)://localhost/<proyecto>/`, con el tema en `wp-content/themes/<tema>/`. BrowserSync hace de proxy de esa URL.
 - Opcional: [Laragon](https://laragon.org/). Si existe su certificado (`C:/laragon/etc/ssl/laragon.key`), BrowserSync sirve por https sin avisos de seguridad; si no, usa http.
-
-## Instalación del comando `me`
-
-Una sola vez por equipo:
-
-```bash
-git clone https://github.com/didesweb/me-css-engine.git
-cd me-css-engine
-npm install           # solo hace falta para las herramientas de validación (tools/)
-npm install -g .      # instala el comando global `me`
-```
-
-`npm install -g .` enlaza el comando a esta carpeta: si la mueves o la borras, vuelve a ejecutarlo. Si cambias de versión de Node con nvm, también, porque cada versión tiene sus propios paquetes globales.
 
 ## Empezar un tema
 
@@ -40,9 +27,11 @@ npm install -g .      # instala el comando global `me`
 3. Ajusta `assets/styles/common/_variables.scss`: breakpoints, escalas y paleta (`$colors`).
 4. Arranca:
    ```bash
-   me run
+   npm run dev
    ```
 5. Carga en WordPress los archivos compilados en `app/styles/` y `app/scripts/`.
+
+Una vez copiada la plantilla, el tema no depende de este repositorio: lo puedes mover, borrar o actualizar sin que el tema deje de compilar.
 
 ## Comandos
 
@@ -50,10 +39,20 @@ Ejecútalos siempre desde la carpeta del tema, la que tiene `gulpfile.js` y `nod
 
 | Comando | Qué hace |
 |---|---|
-| `me run` | Desarrollo: genera las utilidades, compila estilos y scripts, abre BrowserSync y queda vigilando cambios |
-| `me build` | Compila una vez y termina, sin servidor ni watch |
+| `npm run dev` | Desarrollo: genera las utilidades, compila estilos y scripts, abre BrowserSync y queda vigilando cambios |
+| `npm run build` | Compila una vez y termina, sin servidor ni watch |
 
-`me` lanza el gulp **del proyecto en el que estás**, así que sirve para cualquier tema con esta plantilla. Si lo prefieres, `npx gulp` y `npx gulp build` hacen lo mismo.
+Son atajos de `npx gulp` y `npx gulp build`, que hacen lo mismo. Usan el gulp de `node_modules` del tema, así que funcionan con cualquier versión de Node a partir de la 22.12 sin instalar nada global.
+
+### Comando global `me` (opcional)
+
+[`bin/me.js`](bin/me.js) ofrece `me run` y `me build` como atajo desde cualquier tema. Se instala desde una copia de este repositorio:
+
+```bash
+npm install -g .
+```
+
+Ese comando enlaza `me` a la carpeta del repositorio: si la mueves o la borras, `me` deja de funcionar. Si cambias de versión de Node (nvm, Laragon…), hay que volver a instalarlo, porque cada versión tiene sus propios paquetes globales. Por eso los comandos recomendados son los de npm.
 
 ## Qué contiene la plantilla
 
@@ -64,7 +63,8 @@ template/
 ├── me-engine/
 │   ├── index.js                 escanea PHP + JS y escribe los CSS generados
 │   ├── tokens.js                lee breakpoints, escalas y colores de _variables.scss
-│   └── preset-me.js             todas las familias de me-css (reglas de UnoCSS)
+│   ├── preset-me.js             todas las familias de me-css (reglas de UnoCSS)
+│   └── silenciar-dep0060.js     oculta el aviso DEP0060 de BrowserSync (ver Notas)
 └── assets/                      código fuente (se compila a app/)
     ├── .htaccess                bloquea el acceso web a assets/
     ├── scripts/main.js
@@ -180,9 +180,10 @@ Las utilidades se definen en [`template/me-engine/preset-me.js`](template/me-eng
 
 ## Validar
 
-Las herramientas de [`tools/`](tools/) comparan lo que genera el motor de un tema con me-css original ([`reference/me-css/`](reference/me-css/)), compilado con los tokens de ese mismo tema:
+Las herramientas de [`tools/`](tools/) comparan lo que genera el motor de un tema con me-css original ([`reference/me-css/`](reference/me-css/)), compilado con los tokens de ese mismo tema. Se ejecutan desde una copia de este repositorio:
 
 ```bash
+npm install
 npm run compare -- <carpeta-del-tema>
 npm run check-detection -- <carpeta-del-tema>
 ```
@@ -204,14 +205,14 @@ Las dos terminan con código de error si encuentran diferencias.
    ```
    Copia también `_box.scss`.
 3. En `_globals.scss`, sustituye los bucles `@each $name, $color in $colors { … }` por `@include meta.load-css("me-colors");`, en el mismo sitio, y añade `@use "sass:meta";` al principio.
-4. Ejecuta `me run` y pasa las validaciones contra el tema.
-5. `gulp production` pasa a ser `me build`, y ya no hace falta para subir.
+4. Ejecuta `npm run dev` y pasa las validaciones contra el tema.
+5. `gulp production` pasa a ser `npm run build`, y ya no hace falta para subir.
 
 `_me.scss` y `_mixins.scss` dejan de compilarse y se pueden borrar.
 
 ## Notas
 
-- **Aviso `DEP0060` (`util._extend`).** Lo provoca `http-proxy`, una dependencia de BrowserSync abandonada desde 2020. Es inofensivo y `me` lo silencia (solo ese aviso).
+- **Aviso `DEP0060` (`util._extend`).** Lo provoca `http-proxy`, una dependencia de BrowserSync abandonada desde 2020. Es inofensivo y `me-engine/silenciar-dep0060.js`, importado lo primero en el gulpfile, lo silencia (solo ese aviso; el resto se siguen mostrando).
 - **Comentarios en JS.** Usa siempre `/* */`, nunca `//`: si el HTML o el JS se minifican en una sola línea, un `//` comenta todo lo que viene detrás.
 
 ## Licencia
