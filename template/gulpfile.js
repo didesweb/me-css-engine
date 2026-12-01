@@ -1,5 +1,6 @@
 /*
     Workflow moderno: Sass + BrowserSync + Terser + PurgeCSS
+    Versión de Node recomendada: 24.23.0
     Roque Arnás Izquierdo
     https://didesweb.com/
 */

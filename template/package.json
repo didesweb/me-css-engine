@@ -10,6 +10,7 @@
   },
   "license": "ISC",
   "type": "module",
+  "comentario": "Versión de Node recomendada: 24.23.0",
   "scripts": {
     "dev": "gulp",
     "build": "gulp build"

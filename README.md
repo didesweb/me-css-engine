@@ -13,7 +13,7 @@ Ahora:  me-engine + filtro por uso ── npm run dev ──► 26 KB en local =
 
 ## Requisitos
 
-- **Node.js 22.12 o superior.** purgecss 9 y sass ya no admiten versiones anteriores.
+- **Node.js 24.23.0 (recomendada).** Funciona desde la 22.12, porque purgecss 9 y sass ya no admiten versiones anteriores. La recomendada está anotada en la cabecera del gulpfile y en `package.json`, solo como referencia.
 - Un WordPress local servido en `http(s)://localhost/<proyecto>/`, con el tema en `wp-content/themes/<tema>/`. BrowserSync hace de proxy de esa URL.
 - Opcional: [Laragon](https://laragon.org/). Si existe su certificado (`C:/laragon/etc/ssl/laragon.key`), BrowserSync sirve por https sin avisos de seguridad; si no, usa http.
 
